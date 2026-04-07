@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Star, ArrowLeft, Trash2 } from "lucide-react";
 import { getAllFavorites, removeFavorite } from "../lib/useFavorite";
 import { getToolCategory } from "../lib/toolsData";
+import AdBanner from "../components/ads/AdBanner";
 
 export default function Favorites() {
   const [favs, setFavs] = useState(getAllFavorites);
@@ -75,6 +76,8 @@ export default function Favorites() {
           })}
         </div>
       )}
+      {/* Footer Ad */}
+      <AdBanner position="footer" page="favorites" className="flex justify-center" />
     </div>
   );
 }

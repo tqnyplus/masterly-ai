@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { getToolCategory } from "../lib/toolsData";
+import AdBanner from "../components/ads/AdBanner";
 
 export default function CategoryTools() {
   const { categoryId } = useParams();
@@ -27,6 +28,9 @@ export default function CategoryTools() {
           <p className="text-sm text-muted-foreground">{category.description} • {category.tools.length} أداة</p>
         </div>
       </div>
+
+      {/* Header Ad */}
+      <AdBanner position="header" page="category" className="flex justify-center" />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {category.tools.map((tool, i) => (
@@ -69,6 +73,9 @@ export default function CategoryTools() {
           </motion.div>
         ))}
       </div>
+
+      {/* Between sections Ad */}
+      <AdBanner position="between-sections" page="category" className="flex justify-center" />
     </div>
   );
 }

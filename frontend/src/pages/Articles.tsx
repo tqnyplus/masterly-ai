@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Search, FileText, Trash2, Eye, Hash, BarChart3, Calendar } from "lucide-react";
 import ArticlePreview from "../components/articles/ArticlePreview";
+import AdBanner from "../components/ads/AdBanner";
 
 interface Article {
   id: string;
@@ -103,6 +104,9 @@ export default function Articles() {
         )}
       </div>
 
+      {/* Article list Ad */}
+      <AdBanner position="article-list" page="articles" className="flex justify-center" />
+
       {/* Articles Grid */}
       {filtered.length === 0 ? (
         <div className="text-center py-16 text-muted-foreground">
@@ -164,6 +168,9 @@ export default function Articles() {
           ))}
         </div>
       )}
+
+      {/* Footer Ad */}
+      <AdBanner position="footer" page="articles" className="flex justify-center" />
 
       {/* Preview Modal */}
       <AnimatePresence>

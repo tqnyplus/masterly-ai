@@ -7,6 +7,7 @@ import QuickTools from "../components/dashboard/QuickTools";
 import ActivityFeed from "../components/dashboard/ActivityFeed";
 import XPBar from "../components/gamification/XPBar";
 import Achievements from "../components/gamification/Achievements";
+import AdBanner from "../components/ads/AdBanner";
 
 const quickActions = [
   { to: "/tools/ai-articles/article-generator", label: "مقال جديد", icon: FileText, color: "bg-blue-500" },
@@ -53,24 +54,37 @@ export default function Dashboard() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.1),transparent)]" />
       </motion.div>
 
+      {/* Header Ad */}
+      <AdBanner position="header" page="dashboard" className="flex justify-center" />
+
       {/* XP Bar */}
       <XPBar />
 
       {/* Stats */}
       <StatsGrid />
 
+      {/* In-content Ad */}
+      <AdBanner position="in-content" page="dashboard" className="flex justify-center" />
+
       {/* Tools + Achievements */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
           <QuickTools />
         </div>
-        <div>
+        <div className="space-y-4">
           <Achievements />
+          <AdBanner position="sidebar" page="dashboard" className="flex justify-center" />
         </div>
       </div>
 
+      {/* Between sections Ad */}
+      <AdBanner position="between-sections" page="dashboard" className="flex justify-center" />
+
       {/* Activity */}
       <ActivityFeed limit={10} />
+
+      {/* Footer Ad */}
+      <AdBanner position="footer" page="dashboard" className="flex justify-center" />
     </div>
   );
 }

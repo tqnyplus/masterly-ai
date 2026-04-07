@@ -13,6 +13,12 @@ import GenericAITool from "./pages/tools/GenericAITool";
 import UserProfile from "./pages/profile/UserProfile";
 import MemberDashboard from "./pages/profile/MemberDashboard";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdSenseAdmin from "./pages/admin/AdSenseAdmin";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
+import CookieConsent from "./components/ads/CookieConsent";
+import { StickyMobileAd } from "./components/ads/AdBanner";
+import { AdSenseProvider } from "./lib/AdSenseContext";
 import PageNotFound from "./lib/PageNotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +28,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AuthProvider>
+          <AdSenseProvider>
           <BrowserRouter>
             <Toaster position="top-center" richColors dir="rtl" />
             <Routes>
@@ -35,10 +42,16 @@ function App() {
                 <Route path="profile" element={<UserProfile />} />
                 <Route path="dashboard" element={<MemberDashboard />} />
                 <Route path="admin" element={<AdminDashboard />} />
+                <Route path="admin/adsense" element={<AdSenseAdmin />} />
+                <Route path="privacy" element={<PrivacyPolicy />} />
+                <Route path="terms" element={<TermsOfService />} />
                 <Route path="*" element={<PageNotFound />} />
               </Route>
             </Routes>
+            <CookieConsent />
+            <StickyMobileAd />
           </BrowserRouter>
+          </AdSenseProvider>
         </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>

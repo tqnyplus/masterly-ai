@@ -4,6 +4,7 @@ import { User, Mail, Shield, Save, Check } from "lucide-react";
 import { useAuth } from "../../lib/AuthContext";
 import { getXP, getCurrentLevel } from "../../lib/gamification";
 import XPBar from "../../components/gamification/XPBar";
+import AdBanner from "../../components/ads/AdBanner";
 
 export default function UserProfile() {
   const { user, updateProfile } = useAuth();
@@ -112,6 +113,9 @@ export default function UserProfile() {
         </div>
         <XPBar />
       </motion.div>
+
+      {/* Footer Ad */}
+      <AdBanner position="footer" page="profile" className="flex justify-center" />
     </div>
   );
 }

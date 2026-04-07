@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Home, FileText, Star, User, LayoutDashboard, ShieldCheck,
-  ChevronRight, Sun, Moon, X
+  ChevronRight, Sun, Moon, X, DollarSign
 } from "lucide-react";
 import { useTheme } from "../../lib/themeProvider";
 import { useAuth } from "../../lib/AuthContext";
@@ -108,10 +108,16 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
               </NavLink>
             ))}
             {user?.role === "admin" && (
-              <NavLink to="/admin" className={linkClass} onClick={onClose}>
-                <ShieldCheck size={18} />
-                لوحة الأدمن
-              </NavLink>
+              <>
+                <NavLink to="/admin" className={linkClass} onClick={onClose}>
+                  <ShieldCheck size={18} />
+                  لوحة الأدمن
+                </NavLink>
+                <NavLink to="/admin/adsense" className={linkClass} onClick={onClose}>
+                  <DollarSign size={18} />
+                  إدارة الإعلانات
+                </NavLink>
+              </>
             )}
           </div>
         </nav>

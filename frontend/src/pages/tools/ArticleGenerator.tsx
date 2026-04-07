@@ -5,6 +5,7 @@ import { addXP, checkAndUnlockAchievements } from "../../lib/gamification";
 import { useActivityLog } from "../../lib/useActivityLog";
 import ToolResultViewer from "../../components/tools/ToolResultViewer";
 import BloggerPublish from "../../components/blogger/BloggerPublish";
+import AdBanner from "../../components/ads/AdBanner";
 
 const categories = [
   { value: "tech", label: "تقنية" },
@@ -125,6 +126,9 @@ export default function ArticleGenerator() {
         </div>
       </motion.div>
 
+      {/* Header Ad */}
+      <AdBanner position="header" page="article-generator" className="flex justify-center" />
+
       {/* Form */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -226,8 +230,14 @@ export default function ArticleGenerator() {
           </div>
 
           <BloggerPublish title={keyword} content={result} />
+
+          {/* Tool result Ad */}
+          <AdBanner position="tool-result" page="article-generator" className="flex justify-center" />
         </div>
       )}
+
+      {/* Footer Ad */}
+      <AdBanner position="footer" page="article-generator" className="flex justify-center" />
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { getXP, getCurrentLevel, getStreak } from "../../lib/gamification";
 import { getAllFavorites } from "../../lib/useFavorite";
 import XPBar from "../../components/gamification/XPBar";
 import ActivityFeed from "../../components/dashboard/ActivityFeed";
+import AdBanner from "../../components/ads/AdBanner";
 
 interface Article {
   id: string;
@@ -151,8 +152,14 @@ export default function MemberDashboard() {
         )}
       </div>
 
+      {/* Between sections Ad */}
+      <AdBanner position="between-sections" page="member-dashboard" className="flex justify-center" />
+
       {/* Activity Feed */}
       <ActivityFeed limit={10} />
+
+      {/* Footer Ad */}
+      <AdBanner position="footer" page="member-dashboard" className="flex justify-center" />
 
       {/* Admin Link */}
       {user?.role === "admin" && (

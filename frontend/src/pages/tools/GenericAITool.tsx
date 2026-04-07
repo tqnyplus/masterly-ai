@@ -8,6 +8,7 @@ import { useActivityLog } from "../../lib/useActivityLog";
 import { addXP, checkAndUnlockAchievements } from "../../lib/gamification";
 import ToolResultViewer from "../../components/tools/ToolResultViewer";
 import ToolSidebar from "../../components/tools/ToolSidebar";
+import AdBanner from "../../components/ads/AdBanner";
 
 export default function GenericAITool() {
   const { categoryId, toolId } = useParams();
@@ -150,7 +151,16 @@ export default function GenericAITool() {
           </div>
 
           {/* Result */}
-          {result && <ToolResultViewer result={result} isCode={tool.isCode} />}
+          {result && (
+            <>
+              <ToolResultViewer result={result} isCode={tool.isCode} />
+              {/* Tool result Ad */}
+              <AdBanner position="tool-result" page="tool" className="flex justify-center mt-4" />
+            </>
+          )}
+
+          {/* In-content Ad */}
+          <AdBanner position="in-content" page="tool" className="flex justify-center" />
         </div>
       </div>
     </div>
